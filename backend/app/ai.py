@@ -52,6 +52,9 @@ RATE_LIMIT = 10        # requests ...
 RATE_WINDOW = 60       # ... per this many seconds
 _hits: dict[int, deque] = defaultdict(deque)
 
+# Models that rejected the "thinking off" option; we skip that option for them from now on.
+_NO_THINK_CONFIG: set[str] = set()
+
 
 def _rate_limit(user_id: int) -> None:
     now = time.monotonic()
@@ -114,14 +117,19 @@ def _ask_gemini(prompt: str, max_tokens: int) -> str:
 
     for model in models:
         try:
-            try:
-                text = _gemini_call(client, model, prompt, max_tokens, think_off=True)
-            except genai_errors.APIError as exc:
-                # Some models do not allow thinking to be disabled; retry once without that option.
-                if exc.code == 400 and "think" in str(exc.message).lower():
-                    text = _gemini_call(client, model, prompt, max_tokens, think_off=False)
-                else:
-                    raise
+            if model in _NO_THINK_CONFIG:
+                text = _gemini_call(client, model, prompt, max_tokens, think_off=False)
+            else:
+                try:
+                    text = _gemini_call(client, model, prompt, max_tokens, think_off=True)
+                except genai_errors.APIError as exc:
+                    # Some models reject the "thinking off" option with a generic 400
+                    # ("invalid argument"). Retry once without it and remember that model.
+                    if exc.code == 400 and "api key" not in str(exc.message).lower():
+                        _NO_THINK_CONFIG.add(model)
+                        text = _gemini_call(client, model, prompt, max_tokens, think_off=False)
+                    else:
+                        raise
             if text.strip():
                 return text
             last = HTTPException(status_code=502, detail="The AI service returned an empty answer.")
