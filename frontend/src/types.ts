@@ -12,3 +12,13 @@ export interface AdminUser {
   id: number; name: string; email: string; role: Role; created_at: string;
   pending: number; in_progress: number; completed: number; total: number;
 }
+
+/** "Weekly Recap": the numbers come from the database, the wording from the AI. */
+export interface Recap {
+  stats: {
+    total: number; pending: number; in_progress: number; completed: number;
+    added_this_week: number; added_this_week_done: number;
+    overdue: number; due_next_7_days: number; high_priority_open: number;
+  };
+  summary: string; wins: string[]; watch_out: string[]; suggestion: string;
+}
