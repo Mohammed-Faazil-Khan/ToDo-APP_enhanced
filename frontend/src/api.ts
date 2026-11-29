@@ -1,4 +1,4 @@
-import type { AdminUser, Priority, Role, Status, Task, TaskInput } from "./types";
+import type { AdminUser, Recap, Role, Status, Task, TaskInput } from "./types";
 
 const BASE = import.meta.env.VITE_API_URL ?? "";
 const KEY = "taskly_token";
@@ -87,11 +87,8 @@ export const api = {
     fromApiTask(await req(`/api/tasks/${id}`, { method: UPDATE_METHOD, body: JSON.stringify(toApiBody(t)) })),
   deleteTask: (id: number) => req<void>(`/api/tasks/${id}`, { method: "DELETE" }),
 
-  // AI: turn a goal into suggested subtasks (Gemini, called by the backend).
-  aiBreakdown: (goal: string) =>
-    req<{ subtasks: { title: string; description: string; priority: Priority }[] }>("/api/ai/breakdown", {
-      method: "POST", body: JSON.stringify({ goal }),
-    }),
+  // AI: weekly review of the user's tasks (stats from the database, wording from the AI).
+  aiRecap: () => req<Recap>("/api/ai/recap", { method: "POST", body: "{}" }),
 
   // Admin-only (backend must return 403 for role=user)
   adminUsers: async (): Promise<AdminUser[]> =>
