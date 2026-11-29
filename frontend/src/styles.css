@@ -120,3 +120,18 @@ a{color:var(--primary)}
 .ai-summary{margin:0 0 10px}
 .ai-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#eef0ff;color:var(--primary);font-size:12px;font-weight:650}
 .ai-plan{margin:0;padding-left:20px;display:grid;gap:8px}
+
+/* AI breakdown suggestions */
+.ai-result{margin:0 20px 18px;background:#f6f7ff;border:1px solid #d9defb;border-radius:14px;padding:16px 18px}
+.ai-result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ai-result-head h3{font-size:15px}
+.ai-result-head .muted{font-size:12px}
+.ai-list{list-style:none}
+.ai-list li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #e3e7fa}
+.ai-list li:last-child{border-bottom:none}
+.ai-num{flex:none;width:24px;height:24px;border-radius:50%;background:#e2e7ff;color:var(--primary);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.ai-item{flex:1;min-width:0}
+.ai-item strong{display:block;font-size:14px}
+.ai-item p{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
+.ai-list .badge{flex:none;margin-top:3px}
+.ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
