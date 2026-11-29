@@ -94,11 +94,27 @@ export default function Tasks() {
           <button className="btn btn-primary" disabled={breakdownBusy}>{breakdownBusy ? "Thinking…" : "Break down with AI"}</button>
         </form>
         {aiSuggestions.length > 0 && (
-          <div className="panel" style={{ margin: "12px 0" }}>
-            <h3>AI suggestions</h3>
-            <ul>{aiSuggestions.map((s, i) => <li key={i}><strong>{s.title}</strong> <span className="muted">({s.priority})</span>{s.description && <> — {s.description}</>}</li>)}</ul>
-            <button className="btn btn-primary" onClick={addSuggestions}>Add all {aiSuggestions.length} as tasks</button>{" "}
-            <button className="btn btn-secondary" onClick={() => setAiSuggestions([])}>Dismiss</button>
+          <div className="ai-result" role="region" aria-label="AI suggestions">
+            <div className="ai-result-head">
+              <h3>✨ AI suggestions</h3>
+              <span className="muted">{aiSuggestions.length} subtasks</span>
+            </div>
+            <ul className="ai-list">
+              {aiSuggestions.map((s, i) => (
+                <li key={i}>
+                  <span className="ai-num">{i + 1}</span>
+                  <div className="ai-item">
+                    <strong>{s.title}</strong>
+                    {s.description && <p>{s.description}</p>}
+                  </div>
+                  <span className={`badge ${s.priority}`}>{s.priority}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="ai-actions">
+              <button className="btn btn-primary" onClick={addSuggestions}>Add all {aiSuggestions.length} as tasks</button>
+              <button className="btn btn-secondary" onClick={() => setAiSuggestions([])}>Dismiss</button>
+            </div>
           </div>
         )}
         <div className="toolbar">
