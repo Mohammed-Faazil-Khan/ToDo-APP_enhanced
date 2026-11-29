@@ -121,17 +121,21 @@ a{color:var(--primary)}
 .ai-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#eef0ff;color:var(--primary);font-size:12px;font-weight:650}
 .ai-plan{margin:0;padding-left:20px;display:grid;gap:8px}
 
-/* AI breakdown suggestions */
-.ai-result{margin:0 20px 18px;background:#f6f7ff;border:1px solid #d9defb;border-radius:14px;padding:16px 18px}
-.ai-result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-.ai-result-head h3{font-size:15px}
-.ai-result-head .muted{font-size:12px}
-.ai-list{list-style:none}
-.ai-list li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #e3e7fa}
-.ai-list li:last-child{border-bottom:none}
-.ai-num{flex:none;width:24px;height:24px;border-radius:50%;background:#e2e7ff;color:var(--primary);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
-.ai-item{flex:1;min-width:0}
-.ai-item strong{display:block;font-size:14px}
-.ai-item p{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
-.ai-list .badge{flex:none;margin-top:3px}
-.ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* AI weekly recap */
+.recap{padding:16px 20px 20px}
+.recap-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.recap-stats div{background:#f6f7ff;border:1px solid #e3e7fa;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.recap-stats b{font-size:22px;line-height:1.1}
+.recap-stats span{font-size:12px;color:var(--muted)}
+.recap-stats .warn{background:#fff3f3;border-color:#f6d3d6}.recap-stats .warn b{color:var(--red)}
+.recap-summary{font-size:15px;line-height:1.55;margin-bottom:14px}
+.recap-block{margin-top:12px}
+.recap-block h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.recap-list{list-style:none;display:grid;gap:6px}
+.recap-list li{position:relative;padding-left:24px;font-size:14px;line-height:1.45}
+.recap-list li::before{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+.recap-list.wins li::before{content:"✓";background:#eaf8f2;color:var(--green)}
+.recap-list.watch li::before{content:"!";background:#fff6e7;color:var(--amber)}
+.recap-tip{margin-top:16px;padding:12px 14px;background:#f6f7ff;border:1px solid #d9defb;border-radius:12px;font-size:14px;line-height:1.5}
+.recap-error{margin:0 20px 16px}
+@media(max-width:650px){.recap-stats{grid-template-columns:repeat(2,1fr)}}
